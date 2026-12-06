@@ -16,7 +16,7 @@ jobs:
           echo "templates: $T"
           [ "$T" != "$HOME/.local/share/godot/export_templates/4.3.stable" ] && cp -r "$T" ~/.local/share/godot/export_templates/ || true
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
-          printf '[gd_resource type="EditorSettings" format=3]\n[resource]\nexport/android/android_sdk_path = "/usr/lib/android-sdk"\nexport/android/debug_keystore = "%s/debug.keystore"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$PWD" > ~/.config/godot/editor_settings-4.tres
+          printf '[gd_resource type="EditorSettings" format=3]\n[resource]\nexport/android/android_sdk_path = "/usr/lib/android-sdk"\nexport/android/debug_keystore = "%s/debug.keystore"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$PWD" > ~/.config/godot/editor_settings-4.tres          cp ~/.config/godot/editor_settings-4.tres ~/.config/godot/editor_settings-4.3.tres
       - name: Build APK
         run: |
           godot --headless --import || true
